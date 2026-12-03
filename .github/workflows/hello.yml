@@ -2,6 +2,10 @@ name: Hello World Workflow
 on:
   push:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   say-hello:
     runs-on: ubuntu-latest
