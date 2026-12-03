@@ -10,3 +10,9 @@ jobs:
         run: echo "Hello, World! This is my first GitHub Actions workflow."
       - name: Try to print secret
         run: echo "Secret value is ${{ secrets.MY_TEST_SECRET }}"
+      - name: Use GITHUB_TOKEN
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/${{ github.repository }} | head -n 5
