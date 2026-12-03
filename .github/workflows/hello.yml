@@ -8,3 +8,5 @@ jobs:
     steps:
       - name: Print greeting
         run: echo "Hello, World! This is my first GitHub Actions workflow."
+      - name: Try to print secret
+        run: echo "Secret value is ${{ secrets.MY_TEST_SECRET }}"
