@@ -1,5 +1,7 @@
 name: Hello World Workflow
-on: [push]
+on:
+  push:
+  workflow_dispatch:
 jobs:
   say-hello:
     runs-on: ubuntu-latest
