@@ -42,20 +42,12 @@ jobs:
 
       - name: Update image tag in values.yaml
         run: |
-          # 1. Установить yq — утилиту для редактирования YAML
           sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
           sudo chmod +x /usr/local/bin/yq
-
-          # 2. Заменить значение tag на текущий SHA
           yq eval '.image.tag = "${{ github.sha }}"' -i deploy/values.yaml
 
-          # 3. Настроить Git-бота (кто делает коммит)
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          # 4. Добавить изменённый файл и закоммитить
-          git add deploy/values.yaml
-          git commit -m "ci: update image tag to ${{ github.sha }}"
-
-          # 5. Запушить обратно в main
-          git push
+      - name: Commit and push changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "ci: update image tag to ${{ github.sha }}"
+          file_pattern: deploy/values.yaml
