@@ -1,0 +1,5 @@
+apiVersion: v2
+name: sre-gitops-app
+description: A simple nginx app for SRE GitOps course
+version: 0.1.0
+appVersion: "1.0.0"
