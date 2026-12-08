@@ -44,7 +44,7 @@ jobs:
         run: |
           sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
           sudo chmod +x /usr/local/bin/yq
-          yq eval '.image.tag = "${{ github.sha }}"' -i deploy/values.yaml
+          yq eval '.image.tag = "${{ github.sha }}"' -i chart/values-dev.yaml
 
       - name: Commit and push changes
         uses: stefanzweifel/git-auto-commit-action@v5
