@@ -1,4 +1,4 @@
 replicaCount: 2
 
 image:
-  tag: "91426e82918058175efbbf5105ef331c7d2f1eed"
+  tag: "d0bbedf9b83ccbb667e128bc55e693398c04c90d"
