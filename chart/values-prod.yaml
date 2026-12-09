@@ -1,4 +1,4 @@
 replicaCount: 2
 
 image:
-  tag: "initial"
+  tag: "91426e82918058175efbbf5105ef331c7d2f1eed"
