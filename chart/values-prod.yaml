@@ -1,4 +1,4 @@
 replicaCount: 2
 
 image:
-  tag: "broken-image-tag-123"
+  tag: "d0bbedf9b83ccbb667e128bc55e693398c04c90d"
