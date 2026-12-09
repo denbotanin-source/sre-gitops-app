@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: sre-app-dev
+  name: sre-app-prod
   namespace: argocd
 spec:
   project: default
@@ -11,10 +11,10 @@ spec:
     path: chart
     helm:
       valueFiles:
-        - values-dev.yaml
+        - values-prod.yaml
   destination:
     server: https://kubernetes.default.svc
-    namespace: default
+    namespace: prod
   syncPolicy:
     automated:
       prune: true
