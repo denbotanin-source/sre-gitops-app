@@ -49,8 +49,14 @@ jobs:
           yq eval '.image.tag = "${{ github.sha }}"' -i chart/values-dev.yaml
 
       - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "ci: update image tag to ${{ github.sha }}"
-          file_pattern: chart/values-dev.yaml
-          token: ${{ secrets.PAT_TOKEN }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT_TOKEN }}  # Используем ваш токен
+        run: |
+          git config user.name "denbotanin-source"
+          git config user.email "ваш-email@example.com"  # Укажите email, привязанный к вашему GitHub аккаунту
+          
+          git add chart/values-dev.yaml
+          git commit -m "ci: update image tag to ${{ github.sha }}"
+          
+          # Используем ваш токен для пуша в защищенную ветку
+          git push origin HEAD:main
