@@ -3,6 +3,8 @@ name: Build, Scan, Push to GHCR
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'chart/values-dev.yaml'
 
 permissions:
   contents: write
