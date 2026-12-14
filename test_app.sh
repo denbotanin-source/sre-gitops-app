@@ -6,7 +6,7 @@ echo "Starting container..."
 docker run -d -p 8085:80 --name test-container ghcr.io/denbotanin-source/sre-gitops-app:pr-check
 
 # 2. Ждем 2 секунды, чтобы Nginx успел запуститься внутри контейнера
-sleep 2
+sleep 5
 
 # 3. Делаем запрос и сохраняем ответ в переменную RESPONSE
 echo "Checking app response..."
