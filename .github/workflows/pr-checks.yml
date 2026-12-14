@@ -19,6 +19,11 @@ jobs:
         run: |
           docker build -t ghcr.io/${{ github.repository_owner }}/sre-gitops-app:pr-check .
 
+      - name: Run Smoke Test
+        run: |
+          chmod +x ./test_app.sh
+          ./test_app.sh
+
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@v0.36.0
         with:
