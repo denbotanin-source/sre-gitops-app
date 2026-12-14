@@ -13,7 +13,7 @@ echo "Checking app response..."
 RESPONSE=$(curl -s http://localhost:8085)
 
 # 4. Проверяем, есть ли в ответе наш заголовок
-if echo "$RESPONSE" | grep -q "Hello from SRE GitOps App"; then
+if echo "$RESPONSE" | grep -q "Hello from SRE GitOps App!"; then
   echo "✅ Smoke test passed! App is responding."
   docker rm -f test-container
   exit 0
