@@ -32,3 +32,19 @@ jobs:
           exit-code: '1'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+
+      - name: Helm Lint
+        run: |
+          # Проверяем дефолтный values.yaml
+          helm lint ./chart
+          # Проверяем конкретно dev-окружение
+          helm lint ./chart -f ./chart/values-dev.yaml
+
+      - name: Helm Template (Render Check)
+        run: |
+          # Пытаемся срендерить чарт с dev-значениями. 
+          # Если в шаблонах ошибка — команда упадет.
+          helm template test-release ./chart -f ./chart/values-dev.yaml
