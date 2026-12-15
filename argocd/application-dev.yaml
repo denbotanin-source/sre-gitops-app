@@ -3,6 +3,9 @@ kind: Application
 metadata:
   name: sre-app-dev
   namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-sync-succeeded.telegram: sre_gitops_alerts
+    notifications.argoproj.io/subscribe.on-health-degraded.telegram: sre_gitops_alerts
 spec:
   project: default
   source:
