@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sre-app-staging
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-sync-succeeded.telegram: sre_gitops_alerts
+    notifications.argoproj.io/subscribe.on-health-degraded.telegram: sre_gitops_alerts
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/denbotanin-source/sre-gitops-app.git
+    targetRevision: HEAD
+    path: chart
+    helm:
+      valueFiles:
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
